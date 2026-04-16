@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horloge — L'agent du turfiste</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Montserrat:wght@200;300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .widget {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .sq {
+    background: #111;
+    border-radius: 6px;
+    width: 80px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .sq .num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .sq .lbl {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  .sq.date-sq .num { font-size: 36px; }
+
+  .sq.wide { width: 120px; }
+  .sq.wide .num { font-size: 22px; letter-spacing: 0.02em; }
+
+  .sep {
+    font-family: 'Oswald', sans-serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: #333;
+    line-height: 1;
+    padding-bottom: 20px;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="widget">
+  <div class="row">
+    <div class="sq"><div class="num" id="h1">0</div><div class="lbl">heure</div></div>
+    <div class="sq"><div class="num" id="h2">0</div><div class="lbl">&nbsp;</div></div>
+    <div class="sep">:</div>
+    <div class="sq"><div class="num" id="m1">0</div><div class="lbl">min</div></div>
+    <div class="sq"><div class="num" id="m2">0</div><div class="lbl">&nbsp;</div></div>
+    <div class="sep">:</div>
+    <div class="sq"><div class="num" id="ss">00</div><div class="lbl">sec</div></div>
+  </div>
+
+  <div class="row">
+    <div class="sq wide"><div class="num" id="dn">jeudi</div><div class="lbl">jour</div></div>
+    <div class="sq date-sq"><div class="num" id="dd">16</div><div class="lbl">n° jour</div></div>
+    <div class="sq wide"><div class="num" id="mo">avril</div><div class="lbl">mois</div></div>
+    <div class="sq date-sq"><div class="num" id="yy" style="font-size:28px">2026</div><div class="lbl">année</div></div>
+  </div>
+</div>
+
+<script>
+  const jours = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  const mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  function pad(n) { return String(n).padStart(2,'0'); }
+  function tick() {
+    const now = new Date();
+    const h = pad(now.getHours());
+    const m = pad(now.getMinutes());
+    document.getElementById('h1').textContent = h[0];
+    document.getElementById('h2').textContent = h[1];
+    document.getElementById('m1').textContent = m[0];
+    document.getElementById('m2').textContent = m[1];
+    document.getElementById('ss').textContent = pad(now.getSeconds());
+    document.getElementById('dd').textContent = pad(now.getDate());
+    document.getElementById('mo').textContent = mois[now.getMonth()];
+    document.getElementById('yy').textContent = now.getFullYear();
+    document.getElementById('dn').textContent = jours[now.getDay()];
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
